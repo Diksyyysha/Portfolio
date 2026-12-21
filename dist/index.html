@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head background="#292723">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diksyyysha</title>
@@ -9,12 +9,105 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    
+
+    <!-- Первый экран -->
     <div class="header">
         <h1 class="header-title">Diksyyysha</h1>
-        <p class="header-subtitle">Novice programmer</p>
+        <p class="header-subtitle">Programmer</p>
+        <a class="scroll-hint" href="#about">
+            <span>scroll</span>
+            <span class="scroll-hint-arrow">↓</span>
+        </a>
     </div>
+
+    <main>
+
+        <!-- 01 / Обо мне -->
+        <section class="section" id="about">
+            <div class="container">
+                <p class="section-label">01 / Обо мне</p>
+                <h2 class="section-title">Java-разработчик</h2>
+                <p class="section-text">
+                    Учусь писать кастомные моды и создаю свои сборки.
+                </p>
+            </div>
+        </section>
+
+        <!-- 02 / Навыки -->
+        <section class="section" id="skills">
+            <div class="container">
+                <p class="section-label">02 / Навыки</p>
+                <ul class="skills">
+                    <li class="skill">HTML</li>
+                    <li class="skill">CSS</li>
+                    <li class="skill">JavaScript</li>
+                    <li class="skill">Java</li>
+                    <li class="skill">Python</li>
+                    <li class="skill">C++</li>
+                    <li class="skill">Git</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 03 / Проекты -->
+        <section class="section" id="projects">
+            <div class="container">
+                <p class="section-label">03 / Проекты</p>
+                <div class="projects">
+
+                    <article class="project">
+                        <div class="project-image">
+                            <img src="images/Scale of Time.png" alt="Scale of Time">
+                        </div>
+                        <h3 class="project-title">Scale of Time</h3>
+                        <p class="project-text">Сборка на 112 модов со своим сюжетом: 17 глав и больше 900 квестов на русском. В неё входит отдельный мод на Java: солнечные панели четырёх уровней, которые питают машины Mekanism.</p>
+                        <a class="project-link" href="https://github.com/Diksyyysha/scale-of-time" target="_blank" rel="noopener">Смотреть →</a>
+                    </article>
+
+                    <article class="project">
+                        <div class="project-image"></div>
+                        <h3 class="project-title">###</h3>
+                        <p class="project-text">###</p>
+                        <a class="project-link" href="#" target="_blank" rel="noopener">Смотреть →</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 / Контакты -->
+        <section class="section section-contacts" id="contacts">
+            <div class="container">
+                <p class="section-label">04 / Контакты</p>
+                <ul class="contacts">
+                    <li><a href="https://github.com/Diksyyysha" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://discord.com/users/329203942762479618" target="_blank" rel="noopener">Discord</a></li>
+                    <li><a href="https://t.me/Diksyyysha" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="mailto:mrdiksi135@gmail.com">Email</a></li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© Diksyyysha</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.section').forEach((el) => observer.observe(el));
+    </script>
 
 </body>
 </html>
